@@ -21,3 +21,5 @@ An AI-powered Code Review Agent built with Python, the Google Gemini API (google
 4. Run the Streamlit Web App:
    streamlit run app.py
    (Or run via CLI: python main.py path/to/file.c)
+
+<img width="1710" height="559" alt="image" src="https://github.com/user-attachments/assets/88c914e1-b2c5-493b-a02b-5023735094fb" />
