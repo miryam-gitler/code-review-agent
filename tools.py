@@ -29,6 +29,25 @@ def compile_check_c(file_path: str) -> str:
     except Exception as e:
         return f"Error running gcc: {e}"
 
+def compile_check_ts(file_path: str) -> str:
+    """Runs tsc type/syntax check (--noEmit) on a TypeScript (.ts/.tsx) file."""
+    path = Path(file_path)
+    if not path.exists():
+        return f"Error: File '{file_path}' does not exist."
+    try:
+        result = subprocess.run(
+            ["tsc", "--noEmit", "--skipLibCheck", "--jsx", "react-jsx", str(path)],
+            capture_output=True,
+            text=True,
+            timeout=15
+        )
+        output = (result.stdout + result.stderr).strip()
+        if result.returncode == 0 and not output:
+            return "TypeScript check passed with 0 errors."
+        return f"Exit code: {result.returncode}\nCompiler output:\n{output}"
+    except Exception as e:
+        return f"Error running tsc: {e}"
+
 def save_report(filename: str, content: str) -> str:
     """Saves the final code review report to a Markdown file."""
     try:
